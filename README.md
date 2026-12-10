@@ -1,4 +1,4 @@
-# Root-Me — entraînement cybersécurité
+# Root-Me : entraînement cybersécurité
 
 Mes passages sur [Root-Me](https://www.root-me.org), une plateforme d'entraînement à la sécurité informatique. On y résout des challenges légaux sur des cibles prévues pour ça, rangés par catégories : web, cryptanalyse, stéganographie, forensic, programmation, réseau.
 

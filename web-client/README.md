@@ -57,6 +57,7 @@ Variante à la main : outils de dev (F12) > onglet **Éléments**, clic droit su
 Le serveur traite alors le formulaire et renvoie le mot de passe de validation (masqué ici).
 
 **La leçon.** L'attribut `disabled` est purement cosmétique, côté client : il n'empêche rien côté serveur. Une restriction doit être vérifiée par le serveur, jamais seulement masquée dans l'interface.
+
 ## Javascript - Authentification 2
 
 **Le piège.** Même idée que le premier challenge, une connexion vérifiée en JavaScript côté navigateur, mais cette fois les identifiants ne sont pas rangés dans deux variables séparées. Le code garde une seule chaîne de la forme `login:motdepasse` et la découpe au moment de la vérification, pour que ce soit moins évident à repérer.
@@ -83,6 +84,7 @@ Le login est la partie avant le `:`, le mot de passe la partie après. Il suffit
 ```
 
 **La leçon.** Couper une chaîne en deux ou répartir le secret sur plusieurs variables ne protège rien. Le navigateur a tout le code sous les yeux, il suffit de suivre la même logique que lui. C'est de l'obscurcissement, pas de la sécurité.
+
 ## Javascript - Obfuscation 1
 
 **Le piège.** Le mot de passe n'est plus écrit en clair dans le code. La page demande le mot de passe avec un `prompt()`, puis le compare à une chaîne stockée sous forme encodée (encodage URL, les caractères remplacés par des `%XX`). Le but est de rendre le secret illisible au premier coup d'œil.
@@ -101,6 +103,7 @@ unescape("%63%70%61...");   // rend le mot de passe en clair
 ```
 
 **La leçon.** L'obfuscation (ici un simple encodage URL) ralentit la lecture mais ne protège rien : le navigateur doit pouvoir décoder le secret pour l'utiliser, donc j'ai accès à la même fonction de décodage. Encoder n'est pas chiffrer. Un vrai secret reste côté serveur.
+
 ## Javascript - Obfuscation 2
 
 **Le piège.** Même principe que le précédent, mais l'encodage est empilé sur plusieurs couches pour décourager. Le mot de passe est encodé une première fois, le résultat est lui-même encodé, et le tout est reconstruit avec `String.fromCharCode` (qui transforme une liste de codes ASCII en texte). À la lecture, on ne voit qu'une suite de `%XX` imbriqués.
